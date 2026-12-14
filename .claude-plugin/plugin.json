@@ -1,0 +1,27 @@
+{
+  "name": "backsaw",
+  "version": "1.0.4",
+  "description": "Built by Turnout Labs. Hand code changes to Backsaw's coding agents from Claude and follow each task through to a reviewed pull request.",
+  "author": {
+    "name": "Turnout Labs",
+    "url": "https://backsaw.app"
+  },
+  "homepage": "https://backsaw.app",
+  "repository": "https://github.com/turnout-labs/backsaw-plugin",
+  "privacyPolicyUrl": "https://backsaw.app/privacy",
+  "license": "MIT",
+  "keywords": [
+    "coding-agents",
+    "pull-requests",
+    "github",
+    "linear",
+    "delegation",
+    "mcp"
+  ],
+  "mcpServers": {
+    "backsaw": {
+      "type": "http",
+      "url": "https://backsaw.app/mcp"
+    }
+  }
+}

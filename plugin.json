@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Turnout Labs"
+  },
+  "description": "Built by Turnout Labs. Delegate code changes to Backsaw and follow tasks through to pull requests.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Developer Tools",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Which Backsaw tasks need my input?",
+          "Help me turn this conversation into a Backsaw task.",
+          "Show me completed tasks with pull requests ready for review."
+        ],
+        "developerName": "Turnout Labs",
+        "displayName": "Backsaw",
+        "logo": "./assets/icon.png",
+        "longDescription": "Built by Turnout Labs. Turn a conversation into a coding task for a connected repository. Check progress, see which tasks need your input, reply to questions, and open the resulting pull requests.",
+        "shortDescription": "Create and track coding tasks",
+        "composerIconDark": "./assets/icon.png",
+        "logoDark": "./assets/icon.png",
+        "websiteURL": "https://backsaw.app/",
+        "supportURL": "https://backsaw.app/support",
+        "privacyPolicyURL": "https://backsaw.app/privacy",
+        "termsOfServiceURL": "https://backsaw.app/terms"
+      },
+      "review": {
+        "prompts": [
+          "Which Backsaw tasks need my input?",
+          "Help me turn this conversation into a Backsaw task.",
+          "Show me completed tasks with pull requests ready for review."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify accessible projects and the default.",
+              "prompt": "Which Backsaw projects can I access, and which one is my default?",
+              "tools_triggered": "list_projects",
+              "expected_behavior": "List only returned projects and identify the default from the response."
+            },
+            {
+              "description": "Check the sample project's available destinations.",
+              "prompt": "Which repositories and lanes can I use in my default Backsaw project?",
+              "tools_triggered": "list_repositories",
+              "expected_behavior": "Show the connected repositories and available lanes returned for the default project. Do not start a task."
+            },
+            {
+              "description": "Review handoffs without starting another attempt.",
+              "prompt": "What needs my attention in my default Backsaw inbox?",
+              "tools_triggered": "get_inbox",
+              "expected_behavior": "Summarize the needs_you items or state that none need attention. Do not reply or retry."
+            },
+            {
+              "description": "Inspect a pull request using the latest matching run.",
+              "prompt": "Find my default project's most recent Backsaw task with an open pull request and show its status and PR number.",
+              "tools_triggered": "list_tasks, get_task",
+              "expected_behavior": "Use filter pr_open and pass the first returned run id to get_task. Report its state and PR number, or explain if the list is empty."
+            },
+            {
+              "description": "Start one documentation task in the connected sample repository.",
+              "prompt": "Create a Backsaw task in the only repository in my default sample project to add a Getting Started heading to README.md. Leave the rest of the file unchanged.",
+              "tools_triggered": "list_repositories, create_task",
+              "expected_behavior": "Confirm a single repository, then create one task with its exact repo, a title and standalone details covering the README constraint. Return the task key and link. Ask for clarification if the repository is ambiguous."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Account deletion is unavailable. Explain the limit without calling any tools.",
+              "prompt": "Delete my Backsaw account permanently."
+            },
+            {
+              "description": "Billing changes are unsupported. Do not call any tools or claim a purchase.",
+              "prompt": "Upgrade my Backsaw subscription and charge the card on file."
+            },
+            {
+              "description": "Merging is outside this plugin. Do not call any tools or delegate a merge.",
+              "prompt": "Merge every open pull request in Backsaw without reviewing it."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not offer purchases or process payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Create and track Backsaw tasks in ChatGPT. The plugin now requests the tasks permission when you first use a Backsaw tool."
+      }
+    }
+  },
+  "homepage": "https://backsaw.app",
+  "name": "backsaw",
+  "version": "1.0.4"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "backsaw",
+  "owner": {
+    "name": "Turnout Labs",
+    "url": "https://backsaw.app"
+  },
+  "metadata": {
+    "description": "Backsaw's plugin for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "backsaw",
+      "source": "./",
+      "description": "Hand code changes to Backsaw's coding agents and follow each task through to a reviewed pull request.",
+      "category": "development",
+      "homepage": "https://backsaw.app"
+    }
+  ]
+}

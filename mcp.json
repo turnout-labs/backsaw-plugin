@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "backsaw": {
+      "type": "streamable-http",
+      "url": "https://backsaw.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "baseScopes": ["tasks"],
+            "defaultScopes": ["tasks"],
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://backsaw.app/oauth/authorize",
+            "tokenUrl": "https://backsaw.app/oauth/token",
+            "registrationUrl": "https://backsaw.app/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}
