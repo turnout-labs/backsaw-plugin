@@ -1,6 +1,6 @@
 {
   "name": "backsaw",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Built by Turnout Labs. Hand code changes to Backsaw's coding agents from Claude and follow each task through to a reviewed pull request.",
   "icon": ".claude-plugin/icon.png",
   "author": {
